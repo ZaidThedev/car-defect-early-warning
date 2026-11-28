@@ -1,5 +1,7 @@
 # Car defect early warning
 
+**Stack:** Python · dlt · DuckDB · dbt · scikit-learn · Claude API · Airflow · Docker · GitHub Actions · Microsoft Fabric · Power BI
+
 A portfolio project: an early-warning system for car defects, built on public NHTSA complaint and
 recall data. The project is production-style, not production. It covers:
 - a tested data pipeline
@@ -18,6 +20,9 @@ Bolt EV, electrical system":
 | 3 or more | 9% |
 | 10 or more | 18% |
 | 20 or more | **22%** |
+
+![Volume predicts recalls page](docs/Screenshots/03-report-volume.png)
+*The same finding in the Power BI report: 5.0% at 1+ complaints in 4 weeks, 22.4% at 20+.*
 
 Groups with many recent complaints get recalled about 4 times as often as groups with few.
 
@@ -122,16 +127,12 @@ The first run downloads about 400 MB from NHTSA. Later runs download only the fi
 
 ## Power BI report
 
-The report has five pages, built on a Microsoft Fabric semantic model. The Fabric trial ends,
-so these screenshots keep it visible.
+The report has five pages, built on a Microsoft Fabric semantic model. The volume page is shown
+under the headline above. The Fabric trial ends, so these screenshots keep the report visible.
 
 ![Overview page](docs/Screenshots/07-report-overview.png)
 *Overview: 392K complaints, 10K recall campaigns and 18K alerts, with complaints per week and
 by part. The last week is incomplete.*
-
-![Volume predicts recalls page](docs/Screenshots/03-report-volume.png)
-*The headline: a same-part recall followed 5.0% of the time at 1+ complaints in 4 weeks, and
-22.4% at 20+.*
 
 ![Backtest page](docs/Screenshots/04-report-backtest.png)
 *Backtest on 2022 onward: EWMA (8.7%) and CUSUM (8.0%) precision is below chance (9.4%).*
