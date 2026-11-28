@@ -1,0 +1,54 @@
+component,part_class,note
+ENGINE,engine,
+ENGINE AND ENGINE COOLING,engine,Older NHTSA name
+ELECTRICAL SYSTEM,electrical_system,
+COMMUNICATION,electrical_system,
+COMMUNICATIONS,electrical_system,
+POWER TRAIN,power_train,
+SERVICE BRAKES,brakes,
+"SERVICE BRAKES, HYDRAULIC",brakes,
+"SERVICE BRAKES, AIR",brakes,
+"SERVICE BRAKES, ELECTRIC",brakes,
+"SERVICE BRAKES, HYDRAULIC; AUTOHOLD BRAKE SYSTEM/BRAKE HOLD",brakes,
+PARKING BRAKE,brakes,
+STEERING,steering,
+SUSPENSION,suspension,
+FUEL/PROPULSION SYSTEM,fuel_propulsion,
+"FUEL SYSTEM, GASOLINE",fuel_propulsion,
+"FUEL SYSTEM, DIESEL",fuel_propulsion,
+"FUEL SYSTEM, OTHER",fuel_propulsion,
+HYBRID PROPULSION SYSTEM,fuel_propulsion,
+VEHICLE SPEED CONTROL,speed_control,
+FORWARD COLLISION AVOIDANCE,forward_collision_avoidance,
+LANE DEPARTURE,lane_departure,
+BACK OVER PREVENTION,back_over_prevention,
+ELECTRONIC STABILITY CONTROL (ESC),stability_traction,
+ELECTRONIC STABILITY CONTROL,stability_traction,
+TRACTION CONTROL SYSTEM,stability_traction,
+AIR BAGS,air_bags,
+SEAT BELTS,seat_belts,
+SEATS,seats,
+STRUCTURE,structure_latches,
+LATCHES/LOCKS/LINKAGES,structure_latches,
+VISIBILITY/WIPER,visibility,
+VISIBILITY,visibility,
+EXTERIOR LIGHTING,lighting,
+INTERIOR LIGHTING,lighting,
+WHEELS,wheels_tires,
+TIRES,wheels_tires,
+UNKNOWN OR OTHER,,Unknown
+Other/I am not sure,,Unknown
+Other/Unknown,,Unknown
+NONE,,Unknown
+OTHER,,Unknown
+EQUIPMENT,,Not one specific part
+EQUIPMENT ADAPTIVE/MOBILITY,,Add-on equipment
+TRAILER HITCHES,,Add-on equipment
+FIRERELATED,,An outcome not a part
+ROLLOVER,,An outcome not a part
+CHILD SEAT,,Child seat part
+"Chest Clip, Buckle, Harness",,Child seat part
+"Carry Handle, Shell, Base",,Child seat part
+"Tether, Lower Anchor (on car seat or vehicle)",,Child seat part
+"Insert, Padding",,Child seat part
+I suspect the car seat is counterfeit,,Child seat part

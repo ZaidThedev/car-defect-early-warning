@@ -1,0 +1,222 @@
+{
+  "model": "baseline",
+  "model_sha256_16": "d115f8c1c446dc66",
+  "complaints": 2000,
+  "macro_f1": 0.6583,
+  "micro_f1": 0.6837,
+  "exact_match": 0.4345,
+  "per_class": {
+    "air_bags": {
+      "support": 99,
+      "predicted": 112,
+      "precision": 0.8036,
+      "recall": 0.9091,
+      "f1": 0.8531
+    },
+    "back_over_prevention": {
+      "support": 49,
+      "predicted": 72,
+      "precision": 0.5694,
+      "recall": 0.8367,
+      "f1": 0.6777
+    },
+    "brakes": {
+      "support": 228,
+      "predicted": 296,
+      "precision": 0.6689,
+      "recall": 0.8684,
+      "f1": 0.7557
+    },
+    "electrical_system": {
+      "support": 425,
+      "predicted": 562,
+      "precision": 0.6032,
+      "recall": 0.7976,
+      "f1": 0.6869
+    },
+    "engine": {
+      "support": 538,
+      "predicted": 608,
+      "precision": 0.7632,
+      "recall": 0.8625,
+      "f1": 0.8098
+    },
+    "forward_collision_avoidance": {
+      "support": 130,
+      "predicted": 211,
+      "precision": 0.5024,
+      "recall": 0.8154,
+      "f1": 0.6217
+    },
+    "fuel_propulsion": {
+      "support": 168,
+      "predicted": 284,
+      "precision": 0.4437,
+      "recall": 0.75,
+      "f1": 0.5575
+    },
+    "lane_departure": {
+      "support": 35,
+      "predicted": 92,
+      "precision": 0.2609,
+      "recall": 0.6857,
+      "f1": 0.378
+    },
+    "lighting": {
+      "support": 70,
+      "predicted": 85,
+      "precision": 0.6824,
+      "recall": 0.8286,
+      "f1": 0.7484
+    },
+    "power_train": {
+      "support": 349,
+      "predicted": 448,
+      "precision": 0.5893,
+      "recall": 0.7564,
+      "f1": 0.6625
+    },
+    "seat_belts": {
+      "support": 37,
+      "predicted": 48,
+      "precision": 0.7292,
+      "recall": 0.9459,
+      "f1": 0.8235
+    },
+    "seats": {
+      "support": 34,
+      "predicted": 48,
+      "precision": 0.6458,
+      "recall": 0.9118,
+      "f1": 0.7561
+    },
+    "speed_control": {
+      "support": 91,
+      "predicted": 263,
+      "precision": 0.2395,
+      "recall": 0.6923,
+      "f1": 0.3559
+    },
+    "stability_traction": {
+      "support": 30,
+      "predicted": 89,
+      "precision": 0.1573,
+      "recall": 0.4667,
+      "f1": 0.2353
+    },
+    "steering": {
+      "support": 185,
+      "predicted": 220,
+      "precision": 0.7273,
+      "recall": 0.8649,
+      "f1": 0.7901
+    },
+    "structure_latches": {
+      "support": 108,
+      "predicted": 161,
+      "precision": 0.5466,
+      "recall": 0.8148,
+      "f1": 0.6543
+    },
+    "suspension": {
+      "support": 70,
+      "predicted": 93,
+      "precision": 0.5914,
+      "recall": 0.7857,
+      "f1": 0.6748
+    },
+    "visibility": {
+      "support": 93,
+      "predicted": 127,
+      "precision": 0.6693,
+      "recall": 0.914,
+      "f1": 0.7727
+    },
+    "wheels_tires": {
+      "support": 65,
+      "predicted": 82,
+      "precision": 0.622,
+      "recall": 0.7846,
+      "f1": 0.6939
+    }
+  },
+  "confusions": [
+    [
+      "electrical_system",
+      "(nothing else)",
+      33
+    ],
+    [
+      "power_train",
+      "engine",
+      24
+    ],
+    [
+      "engine",
+      "power_train",
+      23
+    ],
+    [
+      "engine",
+      "(nothing else)",
+      21
+    ],
+    [
+      "power_train",
+      "(nothing else)",
+      21
+    ],
+    [
+      "electrical_system",
+      "power_train",
+      18
+    ],
+    [
+      "power_train",
+      "speed_control",
+      17
+    ],
+    [
+      "electrical_system",
+      "forward_collision_avoidance",
+      16
+    ],
+    [
+      "electrical_system",
+      "speed_control",
+      16
+    ],
+    [
+      "power_train",
+      "electrical_system",
+      15
+    ],
+    [
+      "engine",
+      "fuel_propulsion",
+      14
+    ],
+    [
+      "engine",
+      "speed_control",
+      13
+    ],
+    [
+      "power_train",
+      "fuel_propulsion",
+      12
+    ],
+    [
+      "engine",
+      "electrical_system",
+      12
+    ],
+    [
+      "fuel_propulsion",
+      "power_train",
+      11
+    ]
+  ],
+  "scored_at": "2026-11-26T15:54:56+00:00",
+  "cost": null
+}

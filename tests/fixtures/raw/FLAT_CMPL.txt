@@ -1,0 +1,9 @@
+1	90000001	Made-up Motors	TESTMAKE	ALPHA	2020	N	20260105	N	0	0	ENGINE:OIL LEAK		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+2	90000001	Made-up Motors	TESTMAKE	ALPHA	2020	N	20260105	N	0	0	POWER TRAIN:AUTOMATIC TRANSMISSION		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+3	90000002	Made-up Motors	TESTMAKE	ALPHA	2020	N	20260105	N	0	0	UNKNOWN OR OTHER		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+4	90000003	Made-up Motors	TESTMAKE	ALPHA	2020	N	20260105	N	0	0	WHEELS		CA		20260110	20260110			"Made-up: 18" wheel cracked.	IVOQ																									V					
+5	90000004	Made-up Motors	TESTMAKE	ALPHA	9999	N	19010101	N	0	0	STEERING		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+6	90000005	Made-up Motors	TESTMAKE	ALPHA	2020	N	20990101	N	0	0	AIR BAGS		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+7	90000006	Made-up Motors	TESTMAKE	ALPHA	2020	N	20260105	N	0	0	TIRES:TREAD		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									T					
+8	90000007	Made-up Motors	TESTMAKE	ALPHA	2012	N	20260105	N	0	0	SERVICE BRAKES		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					
+9	90000008	Made-up Motors	TESTMAKE	ALPHA	2027	N	20260105	N	0	0	SERVICE BRAKES, HYDRAULIC:ANTILOCK		CA		20260110	20260110			Made-up complaint for tests.	IVOQ																									V					

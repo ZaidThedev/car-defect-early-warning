@@ -1,0 +1,2 @@
+run_id,started_at,git_commit,data_up_to,groups,weeks,params,ewma_episodes,cusum_episodes,episodes_last_4_weeks,decisions_logged
+20261127T123829-7fd13b,2026-11-27T12:38:29+00:00,2163543,2026-11-24,49046,672,"{""cusum"": {""detector"": ""cusum"", ""min_count"": 3, ""threshold"": 4.0}, ""ewma"": {""detector"": ""ewma"", ""min_count"": 3, ""threshold"": 3.0}}",7727,10425,264,2398542

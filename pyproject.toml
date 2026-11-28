@@ -1,0 +1,40 @@
+[project]
+name = "car-defect-early-warning"
+version = "0.1.0"
+description = "Early warning for car defects from public NHTSA complaints and recalls"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dlt[parquet]>=1.32,<2",
+    "duckdb>=1.5,<2",       # dlt does not support DuckDB 2 yet
+    "pyarrow>=21",
+    "dbt-core>=1.11,<2",
+    "dbt-duckdb>=1.11,<2",
+    "scikit-learn>=1.6,<2",
+    "anthropic>=1,<2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "pytest>=9",
+    "pre-commit>=4",
+]
+
+[tool.uv]
+package = false             # a project of scripts, not a library to publish
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S608"]           # SQL is built from constants in this project, not from user input
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]        # assert is how pytest checks things
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

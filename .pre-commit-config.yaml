@@ -1,0 +1,38 @@
+# Runs before every commit. Install once with: uv run pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files   # stops a data file by accident
+        args: ["--maxkb=1024"]
+        # The baseline model is committed for the CI gate (ADR 0005). Its own size limit
+        # is in tests/test_eval.py.
+        exclude: ^models/baseline\.joblib$
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+        exclude: ^tests/fixtures/raw/
+      - id: trailing-whitespace
+        exclude: ^tests/fixtures/raw/
+
+  - repo: local
+    hooks:
+      # ruff from the uv lockfile, so the hook and CI use the same version
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      # Project rule: no data files in git. The only exception is eval/tune_set.csv (ADR 0002).
+      - id: no-data-files
+        name: no data files in git
+        entry: data files must not be committed (only eval/tune_set.csv, ADR 0002)
+        language: fail
+        files: ^data/(?!raw/\.gitkeep$)|\.(parquet|duckdb|zip)$

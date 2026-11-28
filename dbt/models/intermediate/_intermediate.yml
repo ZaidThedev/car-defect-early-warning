@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_complaint_components
+    description: In-scope complaints, one row per complaint and component, with the part class.
+    columns:
+      - name: is_in_mapping
+        description: Every component must be in the mapping seed. This test fails on a new NHTSA name.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true]
+
+  - name: int_recall_components
+    description: In-scope vehicle recalls, one row per campaign, vehicle and component, with the part class.

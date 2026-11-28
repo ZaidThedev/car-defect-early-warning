@@ -1,0 +1,44 @@
+# Raw downloads: large, and anyone can re-download them from NHTSA.
+# The "/*" ignores the contents; the "!" line keeps the empty folder in git.
+data/raw/*
+!data/raw/.gitkeep
+
+# Anything derived from the raw data (e.g. a DuckDB database file)
+data/processed/
+data/predictions/
+# Run logs written by the containers (Docker, Airflow) into the data volume
+data/*.csv
+data/lake/
+data/dlt/
+*.duckdb
+*.duckdb.wal
+
+# Python and tools
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+# dlt secrets, if ever used
+.dlt/secrets.toml
+
+# Secrets, editor and OS files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# dbt writes an anonymous user id here; usage stats are turned off in dbt_project.yml
+dbt/.user.yml
+
+# Parquet files for Fabric (src/export_marts.py)
+data/export/

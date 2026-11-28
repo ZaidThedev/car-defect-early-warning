@@ -1,0 +1,184 @@
+{
+  "saved_at": "2026-11-26T14:44:02+00:00",
+  "model_file": "models/baseline.joblib",
+  "model_sha256_16": "d115f8c1c446dc66",
+  "model_kb": 4060,
+  "train_complaints": 354051,
+  "vocabulary": 50000,
+  "settings": {
+    "C": 4.0,
+    "class_weight": "balanced"
+  },
+  "threshold": 0.5,
+  "cv": {
+    "folds": 3,
+    "sample": 100000,
+    "results": [
+      {
+        "C": 1.0,
+        "class_weight": null,
+        "macro_f1_mean": 0.5792,
+        "macro_f1_std": 0.005
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "macro_f1_mean": 0.6473,
+        "macro_f1_std": 0.002
+      },
+      {
+        "C": 4.0,
+        "class_weight": null,
+        "macro_f1_mean": 0.6344,
+        "macro_f1_std": 0.0033
+      },
+      {
+        "C": 4.0,
+        "class_weight": "balanced",
+        "macro_f1_mean": 0.6677,
+        "macro_f1_std": 0.0019
+      }
+    ]
+  },
+  "tune": {
+    "complaints": 300,
+    "macro_f1": 0.6107,
+    "micro_f1": 0.6687,
+    "exact_match": 0.3833,
+    "per_class": {
+      "air_bags": {
+        "support": 7,
+        "predicted": 10,
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235
+      },
+      "back_over_prevention": {
+        "support": 12,
+        "predicted": 19,
+        "precision": 0.4737,
+        "recall": 0.75,
+        "f1": 0.5806
+      },
+      "brakes": {
+        "support": 27,
+        "predicted": 33,
+        "precision": 0.697,
+        "recall": 0.8519,
+        "f1": 0.7667
+      },
+      "electrical_system": {
+        "support": 75,
+        "predicted": 95,
+        "precision": 0.6105,
+        "recall": 0.7733,
+        "f1": 0.6824
+      },
+      "engine": {
+        "support": 84,
+        "predicted": 98,
+        "precision": 0.7347,
+        "recall": 0.8571,
+        "f1": 0.7912
+      },
+      "forward_collision_avoidance": {
+        "support": 14,
+        "predicted": 33,
+        "precision": 0.3636,
+        "recall": 0.8571,
+        "f1": 0.5106
+      },
+      "fuel_propulsion": {
+        "support": 27,
+        "predicted": 45,
+        "precision": 0.4444,
+        "recall": 0.7407,
+        "f1": 0.5556
+      },
+      "lane_departure": {
+        "support": 7,
+        "predicted": 19,
+        "precision": 0.3684,
+        "recall": 1.0,
+        "f1": 0.5385
+      },
+      "lighting": {
+        "support": 10,
+        "predicted": 15,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "power_train": {
+        "support": 54,
+        "predicted": 78,
+        "precision": 0.6282,
+        "recall": 0.9074,
+        "f1": 0.7424
+      },
+      "seat_belts": {
+        "support": 4,
+        "predicted": 7,
+        "precision": 0.5714,
+        "recall": 1.0,
+        "f1": 0.7273
+      },
+      "seats": {
+        "support": 5,
+        "predicted": 5,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4
+      },
+      "speed_control": {
+        "support": 12,
+        "predicted": 39,
+        "precision": 0.1795,
+        "recall": 0.5833,
+        "f1": 0.2745
+      },
+      "stability_traction": {
+        "support": 2,
+        "predicted": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "steering": {
+        "support": 20,
+        "predicted": 22,
+        "precision": 0.7727,
+        "recall": 0.85,
+        "f1": 0.8095
+      },
+      "structure_latches": {
+        "support": 10,
+        "predicted": 16,
+        "precision": 0.375,
+        "recall": 0.6,
+        "f1": 0.4615
+      },
+      "suspension": {
+        "support": 9,
+        "predicted": 12,
+        "precision": 0.5,
+        "recall": 0.6667,
+        "f1": 0.5714
+      },
+      "visibility": {
+        "support": 16,
+        "predicted": 22,
+        "precision": 0.6818,
+        "recall": 0.9375,
+        "f1": 0.7895
+      },
+      "wheels_tires": {
+        "support": 8,
+        "predicted": 10,
+        "precision": 0.7,
+        "recall": 0.875,
+        "f1": 0.7778
+      }
+    }
+  }
+}

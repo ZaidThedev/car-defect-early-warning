@@ -1,0 +1,5 @@
+# Store text with LF line endings, so Windows and the Linux CI see the same files.
+* text=auto eol=lf
+
+# Made-up NHTSA files: keep them byte for byte (the recall files use CRLF on purpose).
+tests/fixtures/raw/** -text

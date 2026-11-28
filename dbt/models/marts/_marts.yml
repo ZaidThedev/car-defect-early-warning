@@ -1,0 +1,159 @@
+version: 2
+
+# Contracts: dbt checks before building that each mart has exactly these columns and
+# types. A change that renames or retypes a column fails instead of breaking Day 2 and 3.
+
+models:
+  - name: fct_complaints
+    description: One row per in-scope complaint (vehicles, model years 2015+).
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: odino
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - {name: received_date, data_type: date, constraints: [{type: not_null}]}
+      - {name: added_date, data_type: date}
+      - {name: incident_date, data_type: date}
+      - {name: make, data_type: varchar, data_tests: [not_null]}
+      - {name: model, data_type: varchar, data_tests: [not_null]}
+      - {name: model_year, data_type: integer, constraints: [{type: not_null}]}
+      - {name: manufacturer, data_type: varchar}
+      - {name: crash, data_type: boolean}
+      - {name: fire, data_type: boolean}
+      - {name: injured, data_type: integer}
+      - {name: deaths, data_type: integer}
+      - {name: miles, data_type: integer}
+      - {name: vehicle_speed, data_type: integer}
+      - {name: state, data_type: varchar}
+      - {name: complaint_source, data_type: varchar}
+      - {name: complaint_text, data_type: varchar}
+      - name: part_classes
+        data_type: varchar[]
+        description: Known part classes, sorted. Empty when the complaint has none.
+        constraints: [{type: not_null}]
+      - {name: has_known_part, data_type: boolean, constraints: [{type: not_null}]}
+      - {name: has_unknown_component, data_type: boolean}
+      - {name: component_count, data_type: bigint}
+
+  - name: fct_complaint_parts
+    description: One row per in-scope complaint and known part class. The grain Day 3 counts.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: odino
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_complaints')
+                field: odino
+      - name: part_class
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - engine
+                  - electrical_system
+                  - power_train
+                  - brakes
+                  - steering
+                  - suspension
+                  - fuel_propulsion
+                  - speed_control
+                  - forward_collision_avoidance
+                  - lane_departure
+                  - back_over_prevention
+                  - stability_traction
+                  - air_bags
+                  - seat_belts
+                  - seats
+                  - structure_latches
+                  - visibility
+                  - lighting
+                  - wheels_tires
+      - {name: make, data_type: varchar}
+      - {name: model, data_type: varchar}
+      - {name: model_year, data_type: integer}
+      - {name: received_date, data_type: date, constraints: [{type: not_null}]}
+
+  - name: fct_recall_parts
+    description: >
+      One row per in-scope vehicle recall campaign, vehicle and part class. part_class is
+      null when the recall's component is not in the mapping.
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: campaign_number, data_type: varchar, constraints: [{type: not_null}]}
+      - {name: make, data_type: varchar, data_tests: [not_null]}
+      - {name: model, data_type: varchar, data_tests: [not_null]}
+      - {name: model_year, data_type: integer, constraints: [{type: not_null}]}
+      - {name: part_class, data_type: varchar}
+      - {name: report_received_date, data_type: date, constraints: [{type: not_null}]}
+      - {name: owner_notification_date, data_type: date}
+      - {name: potentially_affected, data_type: integer}
+      - {name: manufacturer, data_type: varchar}
+      - {name: initiated_by, data_type: varchar}
+      - {name: do_not_drive, data_type: boolean}
+
+  - name: fct_complaint_predictions
+    description: >
+      One row per in-scope complaint with the baseline's predicted part classes. Most useful
+      for complaints NHTSA tagged only as unknown (has_known_part = false).
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: odino
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - unique
+          - relationships:
+              arguments:
+                to: ref('fct_complaints')
+                field: odino
+      - {name: nhtsa_part_classes, data_type: "varchar[]", constraints: [{type: not_null}]}
+      - {name: has_known_part, data_type: boolean, constraints: [{type: not_null}]}
+      - name: predicted_part_classes
+        data_type: "varchar[]"
+        description: Not null means src/tag_complaints.py tagged every complaint.
+        constraints: [{type: not_null}]
+      - {name: agrees_with_nhtsa, data_type: boolean}
+      - {name: model_version, data_type: varchar, constraints: [{type: not_null}]}
+
+  - name: fct_alerts
+    description: >
+      One row per early-warning alert episode (EWMA and CUSUM, settings from the backtest).
+      next_recall_* shows whether a same-part recall followed within 365 days.
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: run_id, data_type: varchar, constraints: [{type: not_null}]}
+      - name: detector
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [ewma, cusum]
+      - {name: make, data_type: varchar, constraints: [{type: not_null}]}
+      - {name: model, data_type: varchar, constraints: [{type: not_null}]}
+      - {name: model_year, data_type: integer, constraints: [{type: not_null}]}
+      - {name: part_class, data_type: varchar, constraints: [{type: not_null}]}
+      - {name: week_start, data_type: date, constraints: [{type: not_null}]}
+      - {name: alert_date, data_type: date, constraints: [{type: not_null}]}
+      - {name: complaints_week, data_type: integer}
+      - name: complaints_last_4_weeks
+        data_type: integer
+        data_tests:
+          - not_null
+      - {name: baseline_per_week, data_type: float}
+      - {name: statistic, data_type: float}
+      - {name: alert_limit, data_type: float}
+      - {name: next_recall_campaign, data_type: varchar}
+      - {name: next_recall_date, data_type: date}
+      - {name: days_to_recall, data_type: integer}

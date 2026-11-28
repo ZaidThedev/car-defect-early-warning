@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Least privilege: CI only needs to read the code.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to exact commits, so a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check src tests airflow
+          uv run ruff format --check src tests airflow
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      # ADR 0002: the committed baseline must still score as well on the committed tune set.
+      # Golden is never used here, and the LLM never runs in CI.
+      - name: Baseline quality gate
+        run: uv run python src/eval_gate.py
+
+      # The real NHTSA data is not in git, so CI runs the whole pipeline on made-up files.
+      # Same steps and order as the Airflow DAG (airflow/dags/car_defect_pipeline.py).
+      - name: Ingest the fixture, build dbt, tag complaints, run alerts
+        env:
+          LAKE_DIR: ${{ runner.temp }}/lake
+          PREDICTIONS_DIR: ${{ runner.temp }}/predictions
+          WAREHOUSE_PATH: ${{ runner.temp }}/warehouse.duckdb
+          EARLY_WARNING_RUN_LOG: ${{ runner.temp }}/early_warning_runs.csv
+        run: |
+          uv run python src/ingest.py --raw-dir tests/fixtures/raw --lake-dir "$LAKE_DIR"
+          uv run dbt build --project-dir dbt --profiles-dir dbt --target ci --exclude tag:needs_predictions tag:needs_alerts
+          uv run python src/tag_complaints.py
+          uv run dbt build --project-dir dbt --profiles-dir dbt --target ci --select tag:needs_predictions
+          uv run python src/run_alerts.py
+          uv run dbt build --project-dir dbt --profiles-dir dbt --target ci --select tag:needs_alerts

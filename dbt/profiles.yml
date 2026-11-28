@@ -1,0 +1,17 @@
+# Run dbt from the repository root, so these relative paths resolve from there:
+#   uv run dbt build --project-dir dbt --profiles-dir dbt
+car_defects:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', 'data/warehouse.duckdb') }}"
+      threads: 4
+      settings:
+        # The laptop has 7.8 GB of RAM. Keep DuckDB well below that.
+        memory_limit: "{{ env_var('DUCKDB_MEMORY_LIMIT', '3GB') }}"
+    ci:
+      # A file, not :memory:, because src/tag_complaints.py reads the marts between dbt steps.
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', 'ci_warehouse.duckdb') }}"
+      threads: 2

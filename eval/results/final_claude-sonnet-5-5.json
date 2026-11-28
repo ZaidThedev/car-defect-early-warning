@@ -1,0 +1,242 @@
+{
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "v2",
+  "complaints": 2000,
+  "macro_f1": 0.6262,
+  "micro_f1": 0.6512,
+  "exact_match": 0.4805,
+  "per_class": {
+    "air_bags": {
+      "support": 99,
+      "predicted": 74,
+      "precision": 0.9324,
+      "recall": 0.697,
+      "f1": 0.7977
+    },
+    "back_over_prevention": {
+      "support": 49,
+      "predicted": 40,
+      "precision": 0.575,
+      "recall": 0.4694,
+      "f1": 0.5169
+    },
+    "brakes": {
+      "support": 228,
+      "predicted": 172,
+      "precision": 0.8372,
+      "recall": 0.6316,
+      "f1": 0.72
+    },
+    "electrical_system": {
+      "support": 425,
+      "predicted": 236,
+      "precision": 0.7924,
+      "recall": 0.44,
+      "f1": 0.5658
+    },
+    "engine": {
+      "support": 538,
+      "predicted": 426,
+      "precision": 0.8216,
+      "recall": 0.6506,
+      "f1": 0.7261
+    },
+    "forward_collision_avoidance": {
+      "support": 130,
+      "predicted": 82,
+      "precision": 0.7439,
+      "recall": 0.4692,
+      "f1": 0.5755
+    },
+    "fuel_propulsion": {
+      "support": 168,
+      "predicted": 98,
+      "precision": 0.7347,
+      "recall": 0.4286,
+      "f1": 0.5414
+    },
+    "lane_departure": {
+      "support": 35,
+      "predicted": 20,
+      "precision": 0.5,
+      "recall": 0.2857,
+      "f1": 0.3636
+    },
+    "lighting": {
+      "support": 70,
+      "predicted": 66,
+      "precision": 0.8182,
+      "recall": 0.7714,
+      "f1": 0.7941
+    },
+    "power_train": {
+      "support": 349,
+      "predicted": 235,
+      "precision": 0.7702,
+      "recall": 0.5186,
+      "f1": 0.6199
+    },
+    "seat_belts": {
+      "support": 37,
+      "predicted": 24,
+      "precision": 0.9583,
+      "recall": 0.6216,
+      "f1": 0.7541
+    },
+    "seats": {
+      "support": 34,
+      "predicted": 21,
+      "precision": 0.9524,
+      "recall": 0.5882,
+      "f1": 0.7273
+    },
+    "speed_control": {
+      "support": 91,
+      "predicted": 73,
+      "precision": 0.4795,
+      "recall": 0.3846,
+      "f1": 0.4268
+    },
+    "stability_traction": {
+      "support": 30,
+      "predicted": 34,
+      "precision": 0.2941,
+      "recall": 0.3333,
+      "f1": 0.3125
+    },
+    "steering": {
+      "support": 185,
+      "predicted": 130,
+      "precision": 0.8846,
+      "recall": 0.6216,
+      "f1": 0.7302
+    },
+    "structure_latches": {
+      "support": 108,
+      "predicted": 102,
+      "precision": 0.6961,
+      "recall": 0.6574,
+      "f1": 0.6762
+    },
+    "suspension": {
+      "support": 70,
+      "predicted": 43,
+      "precision": 0.7674,
+      "recall": 0.4714,
+      "f1": 0.5841
+    },
+    "visibility": {
+      "support": 93,
+      "predicted": 91,
+      "precision": 0.8022,
+      "recall": 0.7849,
+      "f1": 0.7935
+    },
+    "wheels_tires": {
+      "support": 65,
+      "predicted": 45,
+      "precision": 0.8222,
+      "recall": 0.5692,
+      "f1": 0.6727
+    }
+  },
+  "confusions": [
+    [
+      "electrical_system",
+      "(nothing else)",
+      172
+    ],
+    [
+      "engine",
+      "(nothing else)",
+      147
+    ],
+    [
+      "power_train",
+      "(nothing else)",
+      127
+    ],
+    [
+      "fuel_propulsion",
+      "(nothing else)",
+      68
+    ],
+    [
+      "brakes",
+      "(nothing else)",
+      62
+    ],
+    [
+      "steering",
+      "(nothing else)",
+      53
+    ],
+    [
+      "forward_collision_avoidance",
+      "(nothing else)",
+      51
+    ],
+    [
+      "speed_control",
+      "(nothing else)",
+      34
+    ],
+    [
+      "structure_latches",
+      "(nothing else)",
+      28
+    ],
+    [
+      "suspension",
+      "(nothing else)",
+      28
+    ],
+    [
+      "air_bags",
+      "(nothing else)",
+      25
+    ],
+    [
+      "power_train",
+      "engine",
+      22
+    ],
+    [
+      "wheels_tires",
+      "(nothing else)",
+      22
+    ],
+    [
+      "back_over_prevention",
+      "(nothing else)",
+      22
+    ],
+    [
+      "lane_departure",
+      "(nothing else)",
+      16
+    ]
+  ],
+  "scored_at": "2026-11-26T16:15:56+00:00",
+  "cost": {
+    "run_id": "20261126T160836-golden-v2-b3f29c",
+    "started_at": "2026-11-26T16:08:36+00:00",
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v2",
+    "effort": "low",
+    "split": "golden",
+    "complaints_sent": 2000,
+    "failed_calls": 406,
+    "input_tokens": 2145073,
+    "output_tokens": 30730,
+    "cost_usd": 4.597446,
+    "usd_per_million_input": 2.0,
+    "usd_per_million_output": 10.0,
+    "seconds": 440.0,
+    "latency_p50_s": 0.74,
+    "latency_p95_s": 1.62,
+    "macro_f1": 0.6262
+  },
+  "failed_calls": 406,
+  "note": "INCOMPLETE: the API credit ran out after 1,594 complaints; 406 calls got HTTP 400 and count as no class predicted. Not a valid score until resumed (src/evaluate.py --resume)."
+}

@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw zone written by src/ingest.py. Every column is text, exactly as NHTSA published it.
+    config:
+      meta:
+        # dbt-duckdb reads the Parquet files directly. {name} is the table name.
+        external_location: "read_parquet('{{ env_var('LAKE_DIR', 'data/lake') }}/raw/{name}/*.parquet')"
+    tables:
+      - name: complaints
+        description: One row per complaint and component (FLAT_CMPL). Columns as in CMPL.txt.
+        config:
+          # NHTSA adds complaints every day, so old data means the download is stuck.
+          loaded_at_field: "strptime(ldate, '%Y%m%d')"
+          freshness:
+            warn_after: {count: 3, period: day}
+            error_after: {count: 7, period: day}
+      - name: recalls
+        description: One row per recall campaign, vehicle and component (FLAT_RCL_PRE_2010 + POST_2010).
+        config:
+          loaded_at_field: "strptime(datea, '%Y%m%d')"
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 21, period: day}
+
+  - name: ml
+    description: Files written by the Python model steps (src/tag_complaints.py), not by NHTSA.
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('PREDICTIONS_DIR', 'data/processed') }}/{name}.parquet')"
+    tables:
+      - name: baseline_predictions
+        description: Baseline part classes for every in-scope complaint (one row per ODINO).
+      - name: alerts
+        description: One row per alert episode per detector (src/run_alerts.py).
+      - name: alert_decisions
+        description: >
+          Audit log of src/run_alerts.py. One row per detector, group and week with at least
+          one complaint in the last 4 weeks, with the numbers behind the decision.

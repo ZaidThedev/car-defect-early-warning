@@ -1,0 +1,34 @@
+name: car_defects
+version: "1.0.0"
+profile: car_defects
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false   # no telemetry to dbt Labs
+
+vars:
+  # Scope rule (ADR 0004): model years 2015 and newer.
+  min_model_year: 2015
+  max_model_year: 2027
+
+models:
+  car_defects:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  car_defects:
+    component_to_class:
+      +column_types:
+        component: varchar
+        part_class: varchar
+        note: varchar

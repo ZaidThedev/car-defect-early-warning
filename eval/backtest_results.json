@@ -1,0 +1,402 @@
+{
+  "run_at": "2026-11-27T12:35:47+00:00",
+  "git_commit": "2163543",
+  "data_up_to": "2026-11-24",
+  "groups": 49046,
+  "weeks": 672,
+  "lead_days": 365,
+  "periods": {
+    "tune": {
+      "alerts": [
+        "2018-01-01",
+        "2020-12-31"
+      ],
+      "recalls": [
+        "2019-01-01",
+        "2021-12-31"
+      ]
+    },
+    "report": {
+      "alerts": [
+        "2022-01-01",
+        "2025-11-24"
+      ],
+      "recalls": [
+        "2022-01-01",
+        "2026-11-24"
+      ]
+    }
+  },
+  "recall_matching": {
+    "recall_rows_with_part": 47081,
+    "part_level_events": 14942,
+    "vehicle_level_events": 20394
+  },
+  "selection": "highest part-level F1 of precision and recall on the tune period",
+  "results": {
+    "ewma": {
+      "params": {
+        "detector": "ewma",
+        "threshold": 3.0,
+        "min_count": 3
+      },
+      "part_tune": {
+        "alerts": 1580,
+        "hits": 115,
+        "precision": 0.0728,
+        "recall_events": 3933,
+        "caught": 126,
+        "recall": 0.032,
+        "f1": 0.0445,
+        "median_lead_days": 199,
+        "false_alarms_per_month": 40.7,
+        "chance_precision": 0.0763
+      },
+      "part_report": {
+        "alerts": 3798,
+        "hits": 331,
+        "precision": 0.0872,
+        "recall_events": 7860,
+        "caught": 432,
+        "recall": 0.055,
+        "f1": 0.0674,
+        "median_lead_days": 171,
+        "false_alarms_per_month": 74.2,
+        "chance_precision": 0.0942
+      },
+      "vehicle_tune": {
+        "alerts": 1580,
+        "hits": 697,
+        "precision": 0.4411,
+        "recall_events": 5674,
+        "caught": 548,
+        "recall": 0.0966,
+        "f1": 0.1585,
+        "median_lead_days": 211,
+        "false_alarms_per_month": 24.5,
+        "chance_precision": 0.42
+      },
+      "vehicle_report": {
+        "alerts": 3798,
+        "hits": 1600,
+        "precision": 0.4213,
+        "recall_events": 10331,
+        "caught": 1732,
+        "recall": 0.1677,
+        "f1": 0.2399,
+        "median_lead_days": 214,
+        "false_alarms_per_month": 47.0,
+        "chance_precision": 0.4208
+      }
+    },
+    "cusum": {
+      "params": {
+        "detector": "cusum",
+        "threshold": 4.0,
+        "min_count": 3
+      },
+      "part_tune": {
+        "alerts": 2156,
+        "hits": 162,
+        "precision": 0.0751,
+        "recall_events": 3933,
+        "caught": 163,
+        "recall": 0.0414,
+        "f1": 0.0534,
+        "median_lead_days": 192,
+        "false_alarms_per_month": 55.4,
+        "chance_precision": 0.0763
+      },
+      "part_report": {
+        "alerts": 5092,
+        "hits": 407,
+        "precision": 0.0799,
+        "recall_events": 7860,
+        "caught": 527,
+        "recall": 0.067,
+        "f1": 0.0729,
+        "median_lead_days": 178,
+        "false_alarms_per_month": 100.2,
+        "chance_precision": 0.0942
+      },
+      "vehicle_tune": {
+        "alerts": 2156,
+        "hits": 925,
+        "precision": 0.429,
+        "recall_events": 5674,
+        "caught": 611,
+        "recall": 0.1077,
+        "f1": 0.1722,
+        "median_lead_days": 217,
+        "false_alarms_per_month": 34.2,
+        "chance_precision": 0.42
+      },
+      "vehicle_report": {
+        "alerts": 5092,
+        "hits": 2111,
+        "precision": 0.4146,
+        "recall_events": 10331,
+        "caught": 1940,
+        "recall": 0.1878,
+        "f1": 0.2585,
+        "median_lead_days": 231,
+        "false_alarms_per_month": 63.8,
+        "chance_precision": 0.4208
+      }
+    }
+  },
+  "tuning": [
+    {
+      "detector": "ewma",
+      "threshold": 3.0,
+      "min_count": 3,
+      "alerts": 1580,
+      "hits": 115,
+      "precision": 0.0728,
+      "recall_events": 3933,
+      "caught": 126,
+      "recall": 0.032,
+      "f1": 0.0445,
+      "median_lead_days": 199,
+      "false_alarms_per_month": 40.7
+    },
+    {
+      "detector": "ewma",
+      "threshold": 3.0,
+      "min_count": 5,
+      "alerts": 537,
+      "hits": 50,
+      "precision": 0.0931,
+      "recall_events": 3933,
+      "caught": 60,
+      "recall": 0.0153,
+      "f1": 0.0262,
+      "median_lead_days": 183,
+      "false_alarms_per_month": 13.5
+    },
+    {
+      "detector": "ewma",
+      "threshold": 3.0,
+      "min_count": 10,
+      "alerts": 161,
+      "hits": 16,
+      "precision": 0.0994,
+      "recall_events": 3933,
+      "caught": 20,
+      "recall": 0.0051,
+      "f1": 0.0097,
+      "median_lead_days": 258,
+      "false_alarms_per_month": 4.0
+    },
+    {
+      "detector": "ewma",
+      "threshold": 4.0,
+      "min_count": 3,
+      "alerts": 881,
+      "hits": 69,
+      "precision": 0.0783,
+      "recall_events": 3933,
+      "caught": 89,
+      "recall": 0.0226,
+      "f1": 0.0351,
+      "median_lead_days": 183,
+      "false_alarms_per_month": 22.6
+    },
+    {
+      "detector": "ewma",
+      "threshold": 4.0,
+      "min_count": 5,
+      "alerts": 331,
+      "hits": 36,
+      "precision": 0.1088,
+      "recall_events": 3933,
+      "caught": 49,
+      "recall": 0.0125,
+      "f1": 0.0224,
+      "median_lead_days": 176,
+      "false_alarms_per_month": 8.2
+    },
+    {
+      "detector": "ewma",
+      "threshold": 4.0,
+      "min_count": 10,
+      "alerts": 123,
+      "hits": 14,
+      "precision": 0.1138,
+      "recall_events": 3933,
+      "caught": 18,
+      "recall": 0.0046,
+      "f1": 0.0088,
+      "median_lead_days": 227,
+      "false_alarms_per_month": 3.0
+    },
+    {
+      "detector": "ewma",
+      "threshold": 5.0,
+      "min_count": 3,
+      "alerts": 431,
+      "hits": 36,
+      "precision": 0.0835,
+      "recall_events": 3933,
+      "caught": 47,
+      "recall": 0.012,
+      "f1": 0.0209,
+      "median_lead_days": 185,
+      "false_alarms_per_month": 11.0
+    },
+    {
+      "detector": "ewma",
+      "threshold": 5.0,
+      "min_count": 5,
+      "alerts": 204,
+      "hits": 21,
+      "precision": 0.1029,
+      "recall_events": 3933,
+      "caught": 31,
+      "recall": 0.0079,
+      "f1": 0.0146,
+      "median_lead_days": 178,
+      "false_alarms_per_month": 5.1
+    },
+    {
+      "detector": "ewma",
+      "threshold": 5.0,
+      "min_count": 10,
+      "alerts": 91,
+      "hits": 11,
+      "precision": 0.1209,
+      "recall_events": 3933,
+      "caught": 15,
+      "recall": 0.0038,
+      "f1": 0.0074,
+      "median_lead_days": 254,
+      "false_alarms_per_month": 2.2
+    },
+    {
+      "detector": "cusum",
+      "threshold": 4.0,
+      "min_count": 3,
+      "alerts": 2156,
+      "hits": 162,
+      "precision": 0.0751,
+      "recall_events": 3933,
+      "caught": 163,
+      "recall": 0.0414,
+      "f1": 0.0534,
+      "median_lead_days": 192,
+      "false_alarms_per_month": 55.4
+    },
+    {
+      "detector": "cusum",
+      "threshold": 4.0,
+      "min_count": 5,
+      "alerts": 711,
+      "hits": 68,
+      "precision": 0.0956,
+      "recall_events": 3933,
+      "caught": 75,
+      "recall": 0.0191,
+      "f1": 0.0318,
+      "median_lead_days": 178,
+      "false_alarms_per_month": 17.9
+    },
+    {
+      "detector": "cusum",
+      "threshold": 4.0,
+      "min_count": 10,
+      "alerts": 196,
+      "hits": 18,
+      "precision": 0.0918,
+      "recall_events": 3933,
+      "caught": 22,
+      "recall": 0.0056,
+      "f1": 0.0105,
+      "median_lead_days": 227,
+      "false_alarms_per_month": 4.9
+    },
+    {
+      "detector": "cusum",
+      "threshold": 6.0,
+      "min_count": 3,
+      "alerts": 1446,
+      "hits": 115,
+      "precision": 0.0795,
+      "recall_events": 3933,
+      "caught": 131,
+      "recall": 0.0333,
+      "f1": 0.047,
+      "median_lead_days": 199,
+      "false_alarms_per_month": 37.0
+    },
+    {
+      "detector": "cusum",
+      "threshold": 6.0,
+      "min_count": 5,
+      "alerts": 556,
+      "hits": 58,
+      "precision": 0.1043,
+      "recall_events": 3933,
+      "caught": 68,
+      "recall": 0.0173,
+      "f1": 0.0297,
+      "median_lead_days": 183,
+      "false_alarms_per_month": 13.8
+    },
+    {
+      "detector": "cusum",
+      "threshold": 6.0,
+      "min_count": 10,
+      "alerts": 171,
+      "hits": 16,
+      "precision": 0.0936,
+      "recall_events": 3933,
+      "caught": 19,
+      "recall": 0.0048,
+      "f1": 0.0092,
+      "median_lead_days": 254,
+      "false_alarms_per_month": 4.3
+    },
+    {
+      "detector": "cusum",
+      "threshold": 8.0,
+      "min_count": 3,
+      "alerts": 733,
+      "hits": 67,
+      "precision": 0.0914,
+      "recall_events": 3933,
+      "caught": 87,
+      "recall": 0.0221,
+      "f1": 0.0356,
+      "median_lead_days": 185,
+      "false_alarms_per_month": 18.5
+    },
+    {
+      "detector": "cusum",
+      "threshold": 8.0,
+      "min_count": 5,
+      "alerts": 433,
+      "hits": 43,
+      "precision": 0.0993,
+      "recall_events": 3933,
+      "caught": 56,
+      "recall": 0.0142,
+      "f1": 0.0249,
+      "median_lead_days": 173,
+      "false_alarms_per_month": 10.8
+    },
+    {
+      "detector": "cusum",
+      "threshold": 8.0,
+      "min_count": 10,
+      "alerts": 152,
+      "hits": 16,
+      "precision": 0.1053,
+      "recall_events": 3933,
+      "caught": 20,
+      "recall": 0.0051,
+      "f1": 0.0097,
+      "median_lead_days": 247,
+      "false_alarms_per_month": 3.8
+    }
+  ]
+}

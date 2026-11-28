@@ -1,0 +1,242 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "complaints": 2000,
+  "macro_f1": 0.6843,
+  "micro_f1": 0.7126,
+  "exact_match": 0.564,
+  "per_class": {
+    "air_bags": {
+      "support": 99,
+      "predicted": 78,
+      "precision": 0.9359,
+      "recall": 0.7374,
+      "f1": 0.8249
+    },
+    "back_over_prevention": {
+      "support": 49,
+      "predicted": 63,
+      "precision": 0.619,
+      "recall": 0.7959,
+      "f1": 0.6964
+    },
+    "brakes": {
+      "support": 228,
+      "predicted": 211,
+      "precision": 0.7962,
+      "recall": 0.7368,
+      "f1": 0.7654
+    },
+    "electrical_system": {
+      "support": 425,
+      "predicted": 313,
+      "precision": 0.7444,
+      "recall": 0.5482,
+      "f1": 0.6314
+    },
+    "engine": {
+      "support": 538,
+      "predicted": 562,
+      "precision": 0.7918,
+      "recall": 0.8271,
+      "f1": 0.8091
+    },
+    "forward_collision_avoidance": {
+      "support": 130,
+      "predicted": 96,
+      "precision": 0.7604,
+      "recall": 0.5615,
+      "f1": 0.646
+    },
+    "fuel_propulsion": {
+      "support": 168,
+      "predicted": 136,
+      "precision": 0.6691,
+      "recall": 0.5417,
+      "f1": 0.5987
+    },
+    "lane_departure": {
+      "support": 35,
+      "predicted": 21,
+      "precision": 0.619,
+      "recall": 0.3714,
+      "f1": 0.4643
+    },
+    "lighting": {
+      "support": 70,
+      "predicted": 75,
+      "precision": 0.7733,
+      "recall": 0.8286,
+      "f1": 0.8
+    },
+    "power_train": {
+      "support": 349,
+      "predicted": 298,
+      "precision": 0.7517,
+      "recall": 0.6418,
+      "f1": 0.6924
+    },
+    "seat_belts": {
+      "support": 37,
+      "predicted": 33,
+      "precision": 0.9091,
+      "recall": 0.8108,
+      "f1": 0.8571
+    },
+    "seats": {
+      "support": 34,
+      "predicted": 31,
+      "precision": 0.9355,
+      "recall": 0.8529,
+      "f1": 0.8923
+    },
+    "speed_control": {
+      "support": 91,
+      "predicted": 91,
+      "precision": 0.4286,
+      "recall": 0.4286,
+      "f1": 0.4286
+    },
+    "stability_traction": {
+      "support": 30,
+      "predicted": 39,
+      "precision": 0.1282,
+      "recall": 0.1667,
+      "f1": 0.1449
+    },
+    "steering": {
+      "support": 185,
+      "predicted": 159,
+      "precision": 0.8616,
+      "recall": 0.7405,
+      "f1": 0.7965
+    },
+    "structure_latches": {
+      "support": 108,
+      "predicted": 135,
+      "precision": 0.6074,
+      "recall": 0.7593,
+      "f1": 0.6749
+    },
+    "suspension": {
+      "support": 70,
+      "predicted": 49,
+      "precision": 0.8571,
+      "recall": 0.6,
+      "f1": 0.7059
+    },
+    "visibility": {
+      "support": 93,
+      "predicted": 100,
+      "precision": 0.8,
+      "recall": 0.8602,
+      "f1": 0.829
+    },
+    "wheels_tires": {
+      "support": 65,
+      "predicted": 64,
+      "precision": 0.75,
+      "recall": 0.7385,
+      "f1": 0.7442
+    }
+  },
+  "confusions": [
+    [
+      "electrical_system",
+      "(nothing else)",
+      92
+    ],
+    [
+      "power_train",
+      "(nothing else)",
+      63
+    ],
+    [
+      "engine",
+      "(nothing else)",
+      46
+    ],
+    [
+      "fuel_propulsion",
+      "(nothing else)",
+      42
+    ],
+    [
+      "power_train",
+      "engine",
+      33
+    ],
+    [
+      "brakes",
+      "(nothing else)",
+      31
+    ],
+    [
+      "speed_control",
+      "(nothing else)",
+      29
+    ],
+    [
+      "electrical_system",
+      "engine",
+      26
+    ],
+    [
+      "steering",
+      "(nothing else)",
+      24
+    ],
+    [
+      "engine",
+      "power_train",
+      18
+    ],
+    [
+      "electrical_system",
+      "power_train",
+      18
+    ],
+    [
+      "fuel_propulsion",
+      "engine",
+      17
+    ],
+    [
+      "forward_collision_avoidance",
+      "(nothing else)",
+      17
+    ],
+    [
+      "air_bags",
+      "(nothing else)",
+      16
+    ],
+    [
+      "electrical_system",
+      "structure_latches",
+      16
+    ]
+  ],
+  "scored_at": "2026-11-26T16:08:31+00:00",
+  "cost": {
+    "run_id": "20261126T155501-golden-v2-c85543",
+    "started_at": "2026-11-26T15:55:01+00:00",
+    "model": "claude-haiku-5-5",
+    "prompt_version": "v2",
+    "effort": "low",
+    "split": "golden",
+    "complaints_sent": 2000,
+    "failed_calls": 26,
+    "input_tokens": 2638189,
+    "output_tokens": 188073,
+    "cost_usd": 0.357855,
+    "usd_per_million_input": 0.1,
+    "usd_per_million_output": 0.5,
+    "seconds": 810.5,
+    "latency_p50_s": 1.21,
+    "latency_p95_s": 2.73,
+    "macro_f1": 0.6843
+  },
+  "failed_calls": 26,
+  "note": "26 calls lost the connection after 2 SDK retries; they count as no class predicted"
+}

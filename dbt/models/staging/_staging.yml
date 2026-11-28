@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_complaints
+    description: One row per complaint and component, with clean types. All complaints, not only in scope.
+    columns:
+      - name: complaint_row_id
+        data_tests: [unique, not_null]
+      - name: odino
+        description: The complaint number. One complaint can have several rows.
+        data_tests: [not_null]
+      - name: received_date
+        description: Day NHTSA received the complaint. The only date the backtest may use.
+        data_tests: [not_null]
+      - name: product_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [V, T, E, C]
+              config:
+                where: "product_type is not null"
+      - name: incident_date
+        description: Null when blank or impossible (before 1950, or after the complaint was added).
+
+  - name: stg_recalls
+    description: One row per recall campaign, vehicle and component, with clean types.
+    columns:
+      - name: recall_row_id
+        data_tests: [unique, not_null]
+      - name: campaign_number
+        data_tests: [not_null]
+      - name: report_received_date
+        data_tests: [not_null]
+      - name: recall_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [V, T, E, C, I, X]

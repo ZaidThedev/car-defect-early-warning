@@ -1,0 +1,11 @@
+# Keep the build context small: no data, environments or caches.
+data/
+.venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+dbt/target/
+dbt/logs/
+# Secrets never go into the build context
+.env

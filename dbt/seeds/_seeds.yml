@@ -1,0 +1,36 @@
+version: 2
+
+seeds:
+  - name: component_to_class
+    description: >
+      Maps each NHTSA top-level component to one of 19 part classes (docs/taxonomy.md).
+      An empty part_class means the component is left out on purpose.
+    columns:
+      - name: component
+        data_tests: [unique, not_null]
+      - name: part_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - engine
+                  - electrical_system
+                  - power_train
+                  - brakes
+                  - steering
+                  - suspension
+                  - fuel_propulsion
+                  - speed_control
+                  - forward_collision_avoidance
+                  - lane_departure
+                  - back_over_prevention
+                  - stability_traction
+                  - air_bags
+                  - seat_belts
+                  - seats
+                  - structure_latches
+                  - visibility
+                  - lighting
+                  - wheels_tires
+              config:
+                where: "part_class is not null"
